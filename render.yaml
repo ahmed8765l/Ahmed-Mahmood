@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: blake4-agent
+    env: docker
+    plan: free
+    dockerfilePath: blake4_app/Dockerfile
+    startCommand: python blake4_app/agent.py start
+    envVars:
+      - key: AGENT_NAME
+        value: blake-agent
