@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: blake4-agent
+    env: docker
+    plan: free
+    dockerfilePath: Dockerfile
+    buildCommand: ""
+    startCommand: "python agent.py start"
+    envVars:
+      # Set these via the Render dashboard or the CLI (do NOT commit secrets).
+      - key: LIVEKIT_URL
+        value: ""
+      - key: LIVEKIT_API_KEY
+        value: ""
+      - key: LIVEKIT_API_SECRET
+        value: ""
+      - key: AGENT_NAME
+        value: "blake-agent"
+    # The agent listens on internal port 50824. Render will route to container ports.
+    # If you want to change the port, update the `startCommand` accordingly.
